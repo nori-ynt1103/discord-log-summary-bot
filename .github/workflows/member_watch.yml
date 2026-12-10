@@ -1,9 +1,10 @@
 name: Discord Member Watch
 
+# 2026-12-10: schedule は外した（Actionsの定時起動が5〜12時間遅れるため）。
+# 毎朝5:00に旧Macのcrontabから workflow_dispatch で起動する（marketing/scripts/gh_dispatch_secretary.sh）。
+# schedule を戻すと同じ日に2回投稿されるので戻さないこと。
 on:
-  schedule:
-    - cron: "0 20 * * *"  # 毎日 20:00 UTC = 翌 5:00 JST
-  workflow_dispatch:       # GitHub画面から手動実行も可能
+  workflow_dispatch:       # Macのcron・GitHub画面から起動
 
 # daily_summary.yml など他ワークフローと履歴コミットが衝突しないよう直列化
 concurrency:
